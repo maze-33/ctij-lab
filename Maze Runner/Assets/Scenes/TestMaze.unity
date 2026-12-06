@@ -5006,7 +5006,7 @@ MonoBehaviour:
 
     ###.#.###.###.#
 
-    #...#.....#X..#
+    #...#..R..#X..#
 
     #.#######.#.#.#
 
@@ -5027,6 +5027,8 @@ MonoBehaviour:
     prefab: {fileID: 8734454514137901394, guid: 5cf22035463fcde4c937e3a9a9172264, type: 3}
   - symbol: E
     prefab: {fileID: 7870495227203102577, guid: 983ca6f026ee82c4aaf8cbcd77828d32, type: 3}
+  - symbol: R
+    prefab: {fileID: 3210372159749899887, guid: 52dc2587aeb5eff479fd00cae13e595a, type: 3}
 --- !u!114 &1000363291
 MonoBehaviour:
   m_ObjectHideFlags: 0
