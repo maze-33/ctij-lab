@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29b4f25e0a93113459d5df7cc4275108, type: 3}
+  m_Name: Knife
+  m_EditorClassIdentifier: Assembly-CSharp::MeleeWeapon
+  displayName: Knife
+  damage: 12
+  range: 2.2
+  hitRadius: 0.3
+  cooldown: 0.4
+  viewPrefab: {fileID: 7243554381538083816, guid: 3d2e5cadd2ad2ad49bc03cd7edf68142, type: 3}
+  swingAngle: 70
+  thrust: 0.1
+  swingDuration: 0.25

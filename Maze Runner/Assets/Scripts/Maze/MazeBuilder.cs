@@ -13,7 +13,7 @@ public class MazeBuilder : MonoBehaviour
         "#.###.#.#####.#\n" +
         "#.#...#.#...#.#\n" +
         "#.#.###.#.#.#.#\n" +
-        "#...#...#.#...#\n" +
+        "#C..#...#.#...#\n" +
         "###.#.###.###.#\n" +
         "#...#.....#X..#\n" +
         "#.#######.#.#.#\n" +
@@ -27,7 +27,7 @@ public class MazeBuilder : MonoBehaviour
 
     [Header("Spawning")]
     [SerializeField] PlayerController player;
-    [SerializeField] GameObject enemyPrefab;
+    [SerializeField] List<MazeSpawn> spawns = new List<MazeSpawn>();
 
     void Awake()
     {
@@ -88,18 +88,30 @@ public class MazeBuilder : MonoBehaviour
             {
                 Vector3 position = transform.TransformPoint(CellCenter(r, c, rows.Length));
 
-                switch (rows[r][c])
+                char symbol = rows[r][c];
+                if (symbol == 'P')
                 {
-                    case 'P' when player != null && !playerPlaced:
+                    if (player != null && !playerPlaced)
+                    {
                         player.Teleport(position + Vector3.up * 0.05f, transform.rotation);
                         playerPlaced = true;
-                        break;
-                    case 'X' when enemyPrefab != null:
-                        Instantiate(enemyPrefab, position, transform.rotation);
-                        break;
+                    }
+                    continue;
                 }
+
+                GameObject prefab = PrefabFor(symbol);
+                if (prefab != null) Instantiate(prefab, position, transform.rotation);
             }
         }
+    }
+
+    GameObject PrefabFor(char symbol)
+    {
+        foreach (MazeSpawn spawn in spawns)
+        {
+            if (!string.IsNullOrEmpty(spawn.symbol) && spawn.symbol[0] == symbol) return spawn.prefab;
+        }
+        return null;
     }
 
     string[] Rows()
@@ -126,4 +138,11 @@ public class MazeBuilder : MonoBehaviour
         if (material != null) block.GetComponent<MeshRenderer>().sharedMaterial = material;
         return block;
     }
+}
+
+[System.Serializable]
+public class MazeSpawn
+{
+    public string symbol;
+    public GameObject prefab;
 }

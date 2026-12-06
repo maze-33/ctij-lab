@@ -28,6 +28,10 @@ public class PlayerDeath : MonoBehaviour
     void OnDied()
     {
         if (controller != null) controller.enabled = false;
+        foreach (MonoBehaviour action in new MonoBehaviour[] { GetComponent<PlayerCombat>(), GetComponent<PlayerInteractor>() })
+        {
+            if (action != null) action.enabled = false;
+        }
         Invoke(nameof(Restart), restartDelay);
     }
 

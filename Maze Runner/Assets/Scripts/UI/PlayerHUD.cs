@@ -4,6 +4,8 @@ public class PlayerHUD : MonoBehaviour
 {
     [SerializeField] PlayerController player;
     [SerializeField] Health health;
+    [SerializeField] PlayerCombat combat;
+    [SerializeField] PlayerInteractor interactor;
 
     static readonly Color HealthColor = new Color(0.85f, 0.2f, 0.2f);
     static readonly Color StaminaColor = new Color(0.25f, 0.6f, 1f);
@@ -15,6 +17,8 @@ public class PlayerHUD : MonoBehaviour
     {
         if (player == null) player = GetComponent<PlayerController>();
         if (health == null) health = GetComponent<Health>();
+        if (combat == null) combat = GetComponent<PlayerCombat>();
+        if (interactor == null) interactor = GetComponent<PlayerInteractor>();
     }
 
     void OnEnable()
@@ -52,6 +56,18 @@ public class PlayerHUD : MonoBehaviour
 
             string dash = player.DashCooldownLeft > 0f ? $"Dash {player.DashCooldownLeft:0.0}s" : "Dash ready";
             GUI.Label(new Rect(290f, y + 22f, 200f, 22f), dash);
+        }
+
+        if (combat != null && combat.Current != null)
+        {
+            GUIStyle right = new GUIStyle(GUI.skin.label) { fontSize = 18, alignment = TextAnchor.MiddleRight };
+            GUI.Label(new Rect(Screen.width - 320f, Screen.height - 50f, 300f, 30f), combat.Current.displayName, right);
+        }
+
+        if (interactor != null && interactor.Current != null)
+        {
+            GUIStyle prompt = new GUIStyle(GUI.skin.label) { fontSize = 18, alignment = TextAnchor.MiddleCenter };
+            GUI.Label(new Rect(0f, Screen.height / 2f + 30f, Screen.width, 30f), interactor.Current.Prompt, prompt);
         }
 
         if (health != null && health.IsDead)
