@@ -1,0 +1,78 @@
+using UnityEngine;
+
+public class PlayerHUD : MonoBehaviour
+{
+    [SerializeField] PlayerController player;
+    [SerializeField] Health health;
+
+    static readonly Color HealthColor = new Color(0.85f, 0.2f, 0.2f);
+    static readonly Color StaminaColor = new Color(0.25f, 0.6f, 1f);
+    static readonly Color BackColor = new Color(0f, 0f, 0f, 0.6f);
+
+    float damageFlashUntil;
+
+    void Awake()
+    {
+        if (player == null) player = GetComponent<PlayerController>();
+        if (health == null) health = GetComponent<Health>();
+    }
+
+    void OnEnable()
+    {
+        if (health != null) health.Damaged += OnDamaged;
+    }
+
+    void OnDisable()
+    {
+        if (health != null) health.Damaged -= OnDamaged;
+    }
+
+    void OnDamaged(float amount)
+    {
+        damageFlashUntil = Time.time + 0.15f;
+    }
+
+    void OnGUI()
+    {
+        if (Time.time < damageFlashUntil)
+            DrawRect(new Rect(0, 0, Screen.width, Screen.height), new Color(1f, 0f, 0f, 0.25f));
+
+        DrawRect(new Rect(Screen.width / 2f - 2f, Screen.height / 2f - 2f, 4f, 4f), Color.white);
+
+        float y = Screen.height - 70f;
+        if (health != null)
+        {
+            DrawBar(new Rect(20f, y, 260f, 20f), health.Current / health.Max, HealthColor,
+                $"HP {Mathf.CeilToInt(health.Current)} / {health.Max:0}");
+        }
+
+        if (player != null)
+        {
+            DrawBar(new Rect(20f, y + 26f, 260f, 14f), player.Stamina / player.MaxStamina, StaminaColor, "");
+
+            string dash = player.DashCooldownLeft > 0f ? $"Dash {player.DashCooldownLeft:0.0}s" : "Dash ready";
+            GUI.Label(new Rect(290f, y + 22f, 200f, 22f), dash);
+        }
+
+        if (health != null && health.IsDead)
+        {
+            GUIStyle style = new GUIStyle(GUI.skin.label) { fontSize = 48, alignment = TextAnchor.MiddleCenter };
+            GUI.Label(new Rect(0, 0, Screen.width, Screen.height), "YOU DIED", style);
+        }
+    }
+
+    static void DrawBar(Rect rect, float fill, Color color, string label)
+    {
+        DrawRect(rect, BackColor);
+        DrawRect(new Rect(rect.x, rect.y, rect.width * Mathf.Clamp01(fill), rect.height), color);
+        if (label.Length > 0) GUI.Label(new Rect(rect.x + 6f, rect.y, rect.width, rect.height), label);
+    }
+
+    static void DrawRect(Rect rect, Color color)
+    {
+        Color old = GUI.color;
+        GUI.color = color;
+        GUI.DrawTexture(rect, Texture2D.whiteTexture);
+        GUI.color = old;
+    }
+}
