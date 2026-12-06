@@ -9,16 +9,16 @@ public class MazeBuilder : MonoBehaviour
 
     [SerializeField, TextArea(10, 30)] string layout =
         "###############\n" +
-        "#P....#.......#\n" +
+        "#P....#......K#\n" +
         "#.###.#.#####.#\n" +
-        "#.#...#.#...#.#\n" +
+        "#.#...#.#..K#.#\n" +
         "#.#.###.#.#.#.#\n" +
         "#C..#...#.#...#\n" +
         "###.#.###.###.#\n" +
         "#...#.....#X..#\n" +
         "#.#######.#.#.#\n" +
-        "#.........#...#\n" +
-        "###############";
+        "#K........#...#\n" +
+        "#############E#";
 
     [SerializeField] float cellSize = 3f;
     [SerializeField] float wallHeight = 3f;

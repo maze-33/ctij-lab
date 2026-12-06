@@ -8,11 +8,15 @@ public class PlayerDeath : MonoBehaviour
 
     Health health;
     PlayerController controller;
+    Behaviour[] actions;
+
+    public Health Health => health;
 
     void Awake()
     {
         health = GetComponent<Health>();
         controller = GetComponent<PlayerController>();
+        actions = new Behaviour[] { controller, GetComponent<PlayerCombat>(), GetComponent<PlayerInteractor>() };
     }
 
     void OnEnable()
@@ -27,12 +31,31 @@ public class PlayerDeath : MonoBehaviour
 
     void OnDied()
     {
-        if (controller != null) controller.enabled = false;
-        foreach (MonoBehaviour action in new MonoBehaviour[] { GetComponent<PlayerCombat>(), GetComponent<PlayerInteractor>() })
+        SetActionsEnabled(false);
+
+        if (GameManager.Instance != null) GameManager.Instance.PlayerDied();
+        else Invoke(nameof(Restart), restartDelay);
+    }
+
+    public void Respawn(Vector3 position, Quaternion rotation, float invulnerability)
+    {
+        health.Revive();
+        health.SetInvulnerable(invulnerability);
+        controller.Teleport(position, rotation);
+        SetActionsEnabled(true);
+    }
+
+    public void Freeze()
+    {
+        SetActionsEnabled(false);
+    }
+
+    void SetActionsEnabled(bool value)
+    {
+        foreach (Behaviour action in actions)
         {
-            if (action != null) action.enabled = false;
+            if (action != null) action.enabled = value;
         }
-        Invoke(nameof(Restart), restartDelay);
     }
 
     void Restart()

@@ -70,11 +70,44 @@ public class PlayerHUD : MonoBehaviour
             GUI.Label(new Rect(0f, Screen.height / 2f + 30f, Screen.width, 30f), interactor.Current.Prompt, prompt);
         }
 
-        if (health != null && health.IsDead)
+        GameManager game = GameManager.Instance;
+        if (game != null)
         {
-            GUIStyle style = new GUIStyle(GUI.skin.label) { fontSize = 48, alignment = TextAnchor.MiddleCenter };
-            GUI.Label(new Rect(0, 0, Screen.width, Screen.height), "YOU DIED", style);
+            GUIStyle info = new GUIStyle(GUI.skin.label) { fontSize = 18 };
+            GUI.Label(new Rect(20f, 15f, 300f, 26f), $"Keys {game.KeysCollected} / {game.KeysRequired}", info);
+            GUI.Label(new Rect(20f, 40f, 300f, 26f), $"Lives {game.Lives}", info);
+
+            if (game.HasMessage)
+            {
+                GUIStyle message = new GUIStyle(GUI.skin.label) { fontSize = 22, alignment = TextAnchor.MiddleCenter };
+                GUI.Label(new Rect(0f, Screen.height * 0.2f, Screen.width, 40f), game.Message, message);
+            }
         }
+
+        if (game != null && game.State == GameState.Won)
+        {
+            DrawRect(new Rect(0, 0, Screen.width, Screen.height), new Color(0f, 0f, 0f, 0.6f));
+            BigText("YOU ESCAPED!", $"Press {KeyCode.R} to play again");
+        }
+        else if (game != null && game.State == GameState.GameOver)
+        {
+            DrawRect(new Rect(0, 0, Screen.width, Screen.height), new Color(0.2f, 0f, 0f, 0.6f));
+            BigText("GAME OVER", "Restarting...");
+        }
+        else if (health != null && health.IsDead)
+        {
+            BigText("YOU DIED", "");
+        }
+    }
+
+    static void BigText(string title, string subtitle)
+    {
+        GUIStyle big = new GUIStyle(GUI.skin.label) { fontSize = 48, alignment = TextAnchor.MiddleCenter };
+        GUI.Label(new Rect(0, 0, Screen.width, Screen.height), title, big);
+
+        if (subtitle.Length == 0) return;
+        GUIStyle small = new GUIStyle(GUI.skin.label) { fontSize = 20, alignment = TextAnchor.MiddleCenter };
+        GUI.Label(new Rect(0, 60f, Screen.width, Screen.height), subtitle, small);
     }
 
     static void DrawBar(Rect rect, float fill, Color color, string label)

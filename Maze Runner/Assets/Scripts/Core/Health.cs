@@ -8,6 +8,9 @@ public class Health : MonoBehaviour
     public float Max => maxHealth;
     public float Current { get; private set; }
     public bool IsDead { get; private set; }
+    public bool IsInvulnerable => Time.time < invulnerableUntil;
+
+    float invulnerableUntil;
 
     public event Action<float> Damaged;
     public event Action<float> Healed;
@@ -20,7 +23,7 @@ public class Health : MonoBehaviour
 
     public void TakeDamage(float amount)
     {
-        if (IsDead || amount <= 0f) return;
+        if (IsDead || IsInvulnerable || amount <= 0f) return;
 
         Current = Mathf.Max(0f, Current - amount);
         Damaged?.Invoke(amount);
@@ -45,5 +48,10 @@ public class Health : MonoBehaviour
     {
         IsDead = false;
         Current = maxHealth;
+    }
+
+    public void SetInvulnerable(float seconds)
+    {
+        invulnerableUntil = Time.time + seconds;
     }
 }
