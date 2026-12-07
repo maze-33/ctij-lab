@@ -5010,7 +5010,7 @@ MonoBehaviour:
 
     #.#######.#.#.#
 
-    #K........#...#
+    #K...S....#...#
 
     #############E#'
   cellSize: 3
@@ -5029,6 +5029,8 @@ MonoBehaviour:
     prefab: {fileID: 7870495227203102577, guid: 983ca6f026ee82c4aaf8cbcd77828d32, type: 3}
   - symbol: R
     prefab: {fileID: 3210372159749899887, guid: 52dc2587aeb5eff479fd00cae13e595a, type: 3}
+  - symbol: S
+    prefab: {fileID: 7896415396739074705, guid: 1bacde97632cd4a4caecace1a481d57a, type: 3}
 --- !u!114 &1000363291
 MonoBehaviour:
   m_ObjectHideFlags: 0

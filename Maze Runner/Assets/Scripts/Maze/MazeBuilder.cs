@@ -17,7 +17,7 @@ public class MazeBuilder : MonoBehaviour
         "###.#.###.###.#\n" +
         "#...#..R..#X..#\n" +
         "#.#######.#.#.#\n" +
-        "#K........#...#\n" +
+        "#K...S....#...#\n" +
         "#############E#";
 
     [SerializeField] float cellSize = 3f;
