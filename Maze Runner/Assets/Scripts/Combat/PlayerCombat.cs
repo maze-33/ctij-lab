@@ -6,10 +6,12 @@ public class PlayerCombat : MonoBehaviour
     [SerializeField] Transform viewHolder;
     [SerializeField] MeleeWeapon startingWeapon;
     [SerializeField] LayerMask hitMask = ~0;
+    [SerializeField] float attackNoise = 0.6f;
 
     public MeleeWeapon Current { get; private set; }
     public event Action<MeleeWeapon> WeaponChanged;
 
+    PlayerController controller;
     Transform view;
     Vector3 restPosition;
     Quaternion restRotation;
@@ -19,6 +21,7 @@ public class PlayerCombat : MonoBehaviour
 
     void Awake()
     {
+        controller = GetComponent<PlayerController>();
         if (viewHolder == null)
         {
             Camera cam = GetComponentInChildren<Camera>();
@@ -70,6 +73,7 @@ public class PlayerCombat : MonoBehaviour
 
         nextAttackTime = Time.time + Current.cooldown;
         swingTime = 0f;
+        if (controller != null) controller.MakeNoise(attackNoise);
 
         Ray ray = new Ray(viewHolder.position, viewHolder.forward);
         if (Physics.SphereCast(ray, Current.hitRadius, out RaycastHit hit, Current.range, hitMask, QueryTriggerInteraction.Ignore))

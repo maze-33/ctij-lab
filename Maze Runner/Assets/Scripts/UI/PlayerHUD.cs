@@ -6,6 +6,7 @@ public class PlayerHUD : MonoBehaviour
     [SerializeField] Health health;
     [SerializeField] PlayerCombat combat;
     [SerializeField] PlayerInteractor interactor;
+    [SerializeField] Heartbeat heartbeat;
 
     static readonly Color HealthColor = new Color(0.85f, 0.2f, 0.2f);
     static readonly Color StaminaColor = new Color(0.25f, 0.6f, 1f);
@@ -19,6 +20,7 @@ public class PlayerHUD : MonoBehaviour
         if (health == null) health = GetComponent<Health>();
         if (combat == null) combat = GetComponent<PlayerCombat>();
         if (interactor == null) interactor = GetComponent<PlayerInteractor>();
+        if (heartbeat == null) heartbeat = GetComponent<Heartbeat>();
     }
 
     void OnEnable()
@@ -38,6 +40,8 @@ public class PlayerHUD : MonoBehaviour
 
     void OnGUI()
     {
+        if (heartbeat != null && heartbeat.Pulse > 0f) DrawEdges(new Color(0.6f, 0f, 0f, heartbeat.Pulse * 0.45f), 40f);
+
         if (Time.time < damageFlashUntil)
             DrawRect(new Rect(0, 0, Screen.width, Screen.height), new Color(1f, 0f, 0f, 0.25f));
 
@@ -115,6 +119,14 @@ public class PlayerHUD : MonoBehaviour
         DrawRect(rect, BackColor);
         DrawRect(new Rect(rect.x, rect.y, rect.width * Mathf.Clamp01(fill), rect.height), color);
         if (label.Length > 0) GUI.Label(new Rect(rect.x + 6f, rect.y, rect.width, rect.height), label);
+    }
+
+    static void DrawEdges(Color color, float thickness)
+    {
+        DrawRect(new Rect(0f, 0f, Screen.width, thickness), color);
+        DrawRect(new Rect(0f, Screen.height - thickness, Screen.width, thickness), color);
+        DrawRect(new Rect(0f, thickness, thickness, Screen.height - thickness * 2f), color);
+        DrawRect(new Rect(Screen.width - thickness, thickness, thickness, Screen.height - thickness * 2f), color);
     }
 
     static void DrawRect(Rect rect, Color color)

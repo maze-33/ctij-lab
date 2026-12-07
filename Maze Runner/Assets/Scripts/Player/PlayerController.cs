@@ -36,6 +36,7 @@ public class PlayerController : MonoBehaviour
     float dashTimeLeft;
     float dashCooldownLeft;
     Vector3 dashDirection;
+    float noiseUntil;
 
     public float Stamina { get; private set; }
     public float MaxStamina => maxStamina;
@@ -43,7 +44,12 @@ public class PlayerController : MonoBehaviour
     public bool IsDashing => dashTimeLeft > 0f;
     public float DashCooldownLeft => dashCooldownLeft;
 
-    public bool IsMakingNoise => IsSprinting || IsDashing;
+    public bool IsMakingNoise => IsSprinting || IsDashing || Time.time < noiseUntil;
+
+    public void MakeNoise(float duration)
+    {
+        noiseUntil = Mathf.Max(noiseUntil, Time.time + duration);
+    }
 
     void Awake()
     {
