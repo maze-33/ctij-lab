@@ -4994,11 +4994,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MazeBuilder
   layout: '###############
 
-    #P....#..G...K#
+    #P....#A.G...K#
 
     #.###.#.#####.#
 
-    #.#...#.#F.K#.#
+    #.#..A#.#F.K#.#
 
     #.#.###.#.#.#.#
 
@@ -5006,11 +5006,11 @@ MonoBehaviour:
 
     ###.#.###.###.#
 
-    #...#..R..#...#
+    #W..#..R..#...#
 
     #.#######.#.#.#
 
-    #K...S....#...#
+    #K...S....#.A.#
 
     #############E#'
   cellSize: 3
@@ -5035,6 +5035,10 @@ MonoBehaviour:
     prefab: {fileID: 3210372159749899887, guid: 52dc2587aeb5eff479fd00cae13e595a, type: 3}
   - symbol: G
     prefab: {fileID: 4164193687865440868, guid: 9be6fc39c9d99c546b77fa20e3b7577b, type: 3}
+  - symbol: W
+    prefab: {fileID: 6096592202963678099, guid: 4a017ee576a612f43965a992f3a09a0d, type: 3}
+  - symbol: A
+    prefab: {fileID: 4212402588477733021, guid: 4c38a0a3fd33eea44b03ccab028d21de, type: 3}
 --- !u!114 &1000363291
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8614,6 +8618,10 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4294967295
   attackNoise: 0.6
+  maxReserve: 60
+  reloadKey: 114
+  shotVolume: 0.5
+  flashTime: 0.05
 --- !u!114 &1567971916
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8626,7 +8634,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9fa530218013ede4abc5f9a48e7bbcc4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Heartbeat
-  slowInterval: 1.1
+  calmInterval: 0.9
+  slowInterval: 0.7
   fastInterval: 0.32
   minVolume: 0.4
   maxVolume: 1

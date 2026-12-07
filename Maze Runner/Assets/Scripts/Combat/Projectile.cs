@@ -12,6 +12,11 @@ public class Projectile : MonoBehaviour
     [SerializeField] float impactVolume = 0.6f;
 
     public float Gravity => gravity;
+    public float Damage
+    {
+        get => damage;
+        set => damage = value;
+    }
 
     Vector3 velocity;
     GameObject owner;
